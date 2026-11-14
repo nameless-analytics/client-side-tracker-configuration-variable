@@ -66,11 +66,13 @@ These user parameters are reserved and can't be modified:
 - client_id
 - sessions
 - user_channel_grouping
+- user_channel_paid
 - user_source
 - user_tld_source
 - user_campaign
 - user_campaign_id
 - user_campaign_click_id
+- user_campaign_click_id_type
 - user_campaign_content
 - user_medium
 - user_campaign_term
@@ -106,11 +108,13 @@ These session parameters are reserved and can't be modified:
 - session_number
 - cross_domain_session
 - session_channel_grouping
+- session_channel_paid
 - session_source
 - session_tld_source
 - session_campaign
 - session_campaign_id
 - session_campaign_click_id
+- session_campaign_click_id_type
 - session_campaign_term
 - session_campaign_content
 - session_medium
@@ -206,10 +210,12 @@ After the request reaches the server, the Server-side Client Tag can add, overri
 These event parameters are reserved and can't be modified:
 - event_type
 - channel_grouping
+- channel_paid
 - source
 - campaign
 - campaign_id
 - campaign_click_id
+- campaign_click_id_type
 - campaign_term
 - campaign_content
 - medium
@@ -271,7 +277,7 @@ Change the URL query parameter names used to populate acquisition fields. The de
 | **Query parameter name for campaign content** | `campaign_content` | `utm_content` |
 | **Query parameter name for medium** | `medium` | `utm_medium` |
 
-When the configured click ID is absent, the tracker checks these platform identifiers in order: `gclid`, `dclid`, `gclsrc`, `wbraid`, `gbraid`, `msclkid`, `fbclid`, `ttclid`, `twclid`, `epik`, `li_fat_id`, `scclid`.
+When the configured click ID is absent, the tracker checks these platform identifiers in order: `gclid`, `dclid`, `wbraid`, `gbraid`, `msclkid`, `fbclid`, `ttclid`, `twclid`, `epik`, `li_fat_id`, `scclid`. The parameter it came in is sent as `campaign_click_id_type` (`utm_click_id` for the configured one): the channel grouping reads it, an ad's click ID (`gclid`, `msclkid`, `wbraid`, `gbraid`, `dclid`) marking the traffic paid when there is no medium.
 
 ### Enable cross-domain tracking
 Enable session continuity across the domains listed under **Cross-domain domains**. Enter bare domains without protocol, path or trailing slash.

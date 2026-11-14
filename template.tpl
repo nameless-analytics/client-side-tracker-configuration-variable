@@ -70,6 +70,13 @@ ___TEMPLATE_PARAMETERS___
                   {
                     "type": "REGEX",
                     "args": [
+                      "^(?!user_channel_paid$).*"
+                    ],
+                    "errorMessage": "Can\u0027t add user_channel_paid parameter."
+                  },
+                  {
+                    "type": "REGEX",
+                    "args": [
                       "^(?!user_source$).*"
                     ],
                     "errorMessage": "Can\u0027t add user_source parameter."
@@ -94,6 +101,13 @@ ___TEMPLATE_PARAMETERS___
                       "^(?!user_campaign_click_id$).*"
                     ],
                     "errorMessage": "Can\u0027t add user_campaign_click_id parameter."
+                  },
+                  {
+                    "type": "REGEX",
+                    "args": [
+                      "^(?!user_campaign_click_id_type$).*"
+                    ],
+                    "errorMessage": "Can\u0027t add user_campaign_click_id_type parameter."
                   },
                   {
                     "type": "REGEX",
@@ -213,7 +227,7 @@ ___TEMPLATE_PARAMETERS___
         ],
         "displayName": "User parameters",
         "alwaysInSummary": true,
-        "help": "Add user parameters to the request in user_data. If a parameter has the same name, it will be overridden.\n\u003cbr\u003e\u003cbr\u003e\nReserved user parameters: \u003cbr\u003e  \n• user_channel_grouping \u003cbr\u003e  \n• user_source \u003cbr\u003e  \n• user_tld_source \u003cbr\u003e  \n• user_campaign \u003cbr\u003e  \n• user_campaign_id \u003cbr\u003e  \n• user_campaign_click_id\u003cbr\u003e\n• user_campaign_content \u003cbr\u003e  \n• user_medium \u003cbr\u003e  \n• user_campaign_term \u003cbr\u003e  \n• user_device_type \u003cbr\u003e  \n• user_country \u003cbr\u003e  \n• user_language \u003cbr\u003e  \n• user_city \u003cbr\u003e\n• user_first_session_timestamp \u003cbr\u003e\n• user_last_session_timestamp \u003cbr\u003e\n• user_date \u003cbr\u003e\n• client_id",
+        "help": "Add user parameters to the request in user_data. If a parameter has the same name, it will be overridden.\n\u003cbr\u003e\u003cbr\u003e\nReserved user parameters: \u003cbr\u003e  \n• user_channel_grouping \u003cbr\u003e\n• user_channel_paid \u003cbr\u003e  \n• user_source \u003cbr\u003e  \n• user_tld_source \u003cbr\u003e  \n• user_campaign \u003cbr\u003e  \n• user_campaign_id \u003cbr\u003e  \n• user_campaign_click_id\u003cbr\u003e\n• user_campaign_click_id_type \u003cbr\u003e\n• user_campaign_content \u003cbr\u003e  \n• user_medium \u003cbr\u003e  \n• user_campaign_term \u003cbr\u003e  \n• user_device_type \u003cbr\u003e  \n• user_country \u003cbr\u003e  \n• user_language \u003cbr\u003e  \n• user_city \u003cbr\u003e\n• user_first_session_timestamp \u003cbr\u003e\n• user_last_session_timestamp \u003cbr\u003e\n• user_date \u003cbr\u003e\n• client_id",
         "defaultValue": false
       }
     ]
@@ -302,6 +316,13 @@ ___TEMPLATE_PARAMETERS___
                   {
                     "type": "REGEX",
                     "args": [
+                      "^(?!session_channel_paid$).*"
+                    ],
+                    "errorMessage": "Can\u0027t add session_channel_paid parameter."
+                  },
+                  {
+                    "type": "REGEX",
+                    "args": [
                       "^(?!session_source$).*"
                     ],
                     "errorMessage": "Can\u0027t add session_source parameter."
@@ -327,6 +348,13 @@ ___TEMPLATE_PARAMETERS___
                       "^(?!session_campaign_click_id$).*"
                     ],
                     "errorMessage": "Can\u0027t add session_campaign_click_id parameter."
+                  },
+                  {
+                    "type": "REGEX",
+                    "args": [
+                      "^(?!session_campaign_click_id_type$).*"
+                    ],
+                    "errorMessage": "Can\u0027t add session_campaign_click_id_type parameter."
                   },
                   {
                     "type": "REGEX",
@@ -517,7 +545,7 @@ ___TEMPLATE_PARAMETERS___
         ],
         "displayName": "",
         "alwaysInSummary": true,
-        "help": "Add session parameters to the request in session_data. If a parameter has the same name, it will be overridden.\n\u003cbr\u003e\u003cbr\u003e\nReserved session parameters: \u003cbr\u003e\n• user_id \u003cbr\u003e\n• session_number \u003cbr\u003e \n• cross_domain_session \u003cbr\u003e \n• session_channel_grouping \u003cbr\u003e \n• session_source \u003cbr\u003e \n• session_tld_source \u003cbr\u003e \n• session_campaign \u003cbr\u003e \n• session_campaign_id \u003cbr\u003e \n• session_campaign_click_id \u003cbr\u003e\n• session_campaign_content \u003cbr\u003e \n• session_medium \u003cbr\u003e \n• session_campaign_term \u003cbr\u003e \n• session_device_type \u003cbr\u003e \n• session_city \u003cbr\u003e\n• session_country \u003cbr\u003e \n• session_language \u003cbr\u003e \n• session_hostname \u003cbr\u003e \n• session_browser_name \u003cbr\u003e \n• session_landing_page_category \u003cbr\u003e \n• session_landing_page_path \u003cbr\u003e \n• session_landing_page_title \u003cbr\u003e \n• session_exit_page_category \u003cbr\u003e \n• session_exit_page_path \u003cbr\u003e \n• session_exit_page_title \u003cbr\u003e \n• session_start_timestamp \u003cbr\u003e \n• session_end_timestamp \u003cbr\u003e\n• session_date \u003cbr\u003e\n• session_id \u003cbr\u003e\n• session_landing_page_url \u003cbr\u003e\n• session_exit_page_url",
+        "help": "Add session parameters to the request in session_data. If a parameter has the same name, it will be overridden.\n\u003cbr\u003e\u003cbr\u003e\nReserved session parameters: \u003cbr\u003e\n• user_id \u003cbr\u003e\n• session_number \u003cbr\u003e \n• cross_domain_session \u003cbr\u003e \n• session_channel_grouping \u003cbr\u003e\n• session_channel_paid \u003cbr\u003e \n• session_source \u003cbr\u003e \n• session_tld_source \u003cbr\u003e \n• session_campaign \u003cbr\u003e \n• session_campaign_id \u003cbr\u003e \n• session_campaign_click_id \u003cbr\u003e\n• session_campaign_click_id_type \u003cbr\u003e\n• session_campaign_content \u003cbr\u003e \n• session_medium \u003cbr\u003e \n• session_campaign_term \u003cbr\u003e \n• session_device_type \u003cbr\u003e \n• session_city \u003cbr\u003e\n• session_country \u003cbr\u003e \n• session_language \u003cbr\u003e \n• session_hostname \u003cbr\u003e \n• session_browser_name \u003cbr\u003e \n• session_landing_page_category \u003cbr\u003e \n• session_landing_page_path \u003cbr\u003e \n• session_landing_page_title \u003cbr\u003e \n• session_exit_page_category \u003cbr\u003e \n• session_exit_page_path \u003cbr\u003e \n• session_exit_page_title \u003cbr\u003e \n• session_start_timestamp \u003cbr\u003e \n• session_end_timestamp \u003cbr\u003e\n• session_date \u003cbr\u003e\n• session_id \u003cbr\u003e\n• session_landing_page_url \u003cbr\u003e\n• session_exit_page_url",
         "defaultValue": false
       }
     ]

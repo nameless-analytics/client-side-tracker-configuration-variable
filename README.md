@@ -39,6 +39,8 @@ For an overview of how Nameless Analytics works [start from here](https://github
   - [Add current dataLayer state](#add-current-datalayer-state)
   - [Enable logs in JavaScript console](#enable-logs-in-javascript-console)
     - [Debug mode only](#debug-mode-only)
+- [Nameless Analytics platform](#nameless-analytics-platform)
+  - [Project code](#project-code)
 - [Verifying the setup](#verifying-the-setup)
 
 
@@ -147,13 +149,12 @@ Add custom fields shared by all events in the session. A matching parameter conf
 
 ## Page data
 ### Page parameters
-Page parameters describe the current page and are added to `page_data` on every event. Read [How to track page views](https://github.com/nameless-analytics/nameless-analytics/tree/main/setup-guides/SETUP-GUIDES.md#how-to-track-page-views) for the required `page_view` setup.
+Page parameters describe the current page and are added to `page_data` on every event. Read [How to track page views](https://github.com/nameless-analytics/nameless-analytics/blob/main/setup-guides/SETUP-GUIDES.md#how-to-track-page-views) for the required `page_view` setup.
 
 <details><summary>Reserved page parameters</summary>
 
-These page parameters are reserved: they cannot be used as custom parameter names in [Add page level parameters](#add-page-level-parameters).
+These page parameters are reserved: they cannot be used as custom parameter names in [Add page level parameters](#add-page-level-parameters). Six of them, `page_title`, `page_url`, `page_path`, `page_fragment`, `page_query` and `page_extension`, can still be replaced through the dedicated [Override default page parameters](#override-default-page-parameters) fields.
 
-Six of them can still be replaced through the dedicated [Override default page parameters](#override-default-page-parameters) fields:
 - page_id
 - page_load_timestamp
 - page_hostname_protocol
@@ -272,12 +273,11 @@ Change the URL query parameter names used to populate acquisition fields. The de
 | **Query parameter name for source** | `source` | `utm_source` |
 | **Query parameter name for campaign name** | `campaign` | `utm_campaign` |
 | **Query parameter name for campaign id** | `campaign_id` | `utm_id` |
-| **Query parameter name for campaign click id** | `campaign_click_id` | `utm_click_id` |
 | **Query parameter name for campaign term** | `campaign_term` | `utm_term` |
 | **Query parameter name for campaign content** | `campaign_content` | `utm_content` |
 | **Query parameter name for medium** | `medium` | `utm_medium` |
 
-When the configured click ID is absent, the tracker checks these platform identifiers in order: `gclid`, `dclid`, `wbraid`, `gbraid`, `msclkid`, `fbclid`, `ttclid`, `twclid`, `epik`, `li_fat_id`, `scclid`. The parameter it came in is sent as `campaign_click_id_type` (`utm_click_id` for the configured one): the channel grouping reads it, an ad's click ID (`gclid`, `msclkid`, `wbraid`, `gbraid`, `dclid`) marking the traffic paid when there is no medium.
+The click ID can't be overridden: it comes from the platforms' own parameters, checked in this order: `gclid`, `dclid`, `wbraid`, `gbraid`, `msclkid`, `fbclid`, `ttclid`, `twclid`, `epik`, `li_fat_id`, `scclid`. The parameter that carried it is sent as `campaign_click_id_type`. The channel grouping reads it, and when there is no medium an ad click ID (`gclid`, `msclkid`, `wbraid`, `gbraid`, `dclid`) marks the traffic as paid.
 
 ### Enable cross-domain tracking
 Enable session continuity across the domains listed under **Cross-domain domains**. Enter bare domains without protocol, path or trailing slash.
@@ -300,13 +300,25 @@ Enter the directory containing the library files. The path must begin with `/` a
 ### Add current dataLayer state
 Add all `dataLayer` entries up to the current event to the top-level `datalayer` field of every payload.
 
-This can make requests exceed the browser's 64 KiB `keepalive` limit, especially with large ecommerce arrays. Enable it only when the complete state is needed; otherwise send the required fields as event parameters. See [Request never sent](https://github.com/nameless-analytics/nameless-analytics/blob/main/setup-guides/TROUBLESHOOTING-GUIDE.md#request-never-sent).
+This can make requests exceed the browser's 64 KiB `keepalive` limit, especially with large ecommerce arrays. A larger request is still sent, but without `keepalive`, so it is lost if the page closes before it completes. Enable it only when the complete state is needed; otherwise send the required fields as event parameters. See [Request never sent](https://github.com/nameless-analytics/nameless-analytics/blob/main/setup-guides/TROUBLESHOOTING-GUIDE.md#request-never-sent).
 
 ### Enable logs in JavaScript console
 Enable browser-console logs for every event. **Enabled by default.** A Client-side Tracker Tag can disable them for one event without changing the shared setting.
 
 #### Debug mode only
 Restrict logs to GTM Preview so normal visitors do not see them. **Enabled by default.** Disable it temporarily only when debugging outside Preview.
+
+
+
+## Nameless Analytics platform
+### Project code
+Only for the [Nameless Analytics platform](https://namelessanalytics.com): leave it empty if you don't use it.
+
+Enter the code of the platform project that reads this web container. It is the value of the project's Google Cloud label `nameless_analytics`: `na-` followed by 12 letters or digits. Type the code itself, not a GTM variable. If several projects share the container, enter each code separated by a space.
+
+GTM monitoring reads the container through the platform's service account, which must be added to the container as a user with Read permission. It reads the container only when the code is in it, so only someone who can edit the container can give the platform access.
+
+The variable leaves the code out of the configuration it returns, so no event carries it.
 
 
 

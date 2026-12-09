@@ -1200,7 +1200,7 @@ ___TEMPLATE_PARAMETERS___
         "name": "set_custom_utm_parameters_names",
         "checkboxText": "Override default acquisition parameters",
         "simpleValueType": true,
-        "help": "Override the URL query parameter names used for acquisition. Defaults: source \u003d utm_source, campaign \u003d utm_campaign, campaign_id \u003d utm_id, campaign_click_id \u003d utm_click_id, campaign_term \u003d utm_term, campaign_content \u003d utm_content, medium \u003d utm_medium.",
+        "help": "Override the URL query parameter names used for acquisition. Defaults: source \u003d utm_source, campaign \u003d utm_campaign, campaign_id \u003d utm_id, campaign_term \u003d utm_term, campaign_content \u003d utm_content, medium \u003d utm_medium.",
         "displayName": "",
         "defaultValue": false,
         "alwaysInSummary": true,
@@ -1306,109 +1306,6 @@ ___TEMPLATE_PARAMETERS___
                   "^(?!utm_id$).*"
                 ],
                 "errorMessage": "Query parameter name can\u0027t be equal to utm_id."
-              }
-            ],
-            "valueHint": "(not set)",
-            "defaultValue": ""
-          },
-          {
-            "type": "TEXT",
-            "name": "custom_campaign_click_id",
-            "displayName": "Query parameter name for campaign click id",
-            "simpleValueType": true,
-            "alwaysInSummary": true,
-            "enablingConditions": [
-              {
-                "paramName": "set_custom_utm_parameters_names",
-                "paramValue": true,
-                "type": "EQUALS"
-              }
-            ],
-            "valueValidators": [
-              {
-                "type": "REGEX",
-                "args": [
-                  "^(?!gclid$).*"
-                ],
-                "errorMessage": "Query parameter name can\u0027t be equal to gclid."
-              },
-              {
-                "type": "REGEX",
-                "args": [
-                  "^(?!dclid$).*"
-                ],
-                "errorMessage": "Query parameter name can\u0027t be equal to dclid."
-              },
-              {
-                "type": "REGEX",
-                "args": [
-                  "^(?!gclsrc$).*"
-                ],
-                "errorMessage": "Query parameter name can\u0027t be equal to gclsrc."
-              },
-              {
-                "type": "REGEX",
-                "args": [
-                  "^(?!wbraid$).*"
-                ],
-                "errorMessage": "Query parameter name can\u0027t be equal to wbraid."
-              },
-              {
-                "type": "REGEX",
-                "args": [
-                  "^(?!gbraid$).*"
-                ],
-                "errorMessage": "Query parameter name can\u0027t be equal to gbraid."
-              },
-              {
-                "type": "REGEX",
-                "errorMessage": "Query parameter name can\u0027t be equal to msclkid.",
-                "enablingConditions": [],
-                "args": [
-                  "^(?!msclkid$).*"
-                ]
-              },
-              {
-                "type": "REGEX",
-                "args": [
-                  "^(?!fbclid$).*"
-                ],
-                "errorMessage": "Query parameter name can\u0027t be equal to fbclid."
-              },
-              {
-                "type": "REGEX",
-                "args": [
-                  "^(?!ttclid$).*"
-                ],
-                "errorMessage": "Query parameter name can\u0027t be equal to ttclid."
-              },
-              {
-                "type": "REGEX",
-                "args": [
-                  "^(?!twclid$).*"
-                ],
-                "errorMessage": "Query parameter name can\u0027t be equal to twclid."
-              },
-              {
-                "type": "REGEX",
-                "errorMessage": "Query parameter name can\u0027t be equal to epik.",
-                "args": [
-                  "^(?!epik$).*"
-                ]
-              },
-              {
-                "type": "REGEX",
-                "args": [
-                  "^(?!li_fat_id$).*"
-                ],
-                "errorMessage": "Query parameter name can\u0027t be equal to li_fat_id."
-              },
-              {
-                "type": "REGEX",
-                "args": [
-                  "^(?!scclid$).*"
-                ],
-                "errorMessage": "Query parameter name can\u0027t be equal to scclid."
               }
             ],
             "valueHint": "(not set)",
@@ -1575,6 +1472,32 @@ ___TEMPLATE_PARAMETERS___
   },
   {
     "type": "GROUP",
+    "name": "platform_settings",
+    "displayName": "Nameless Analytics platform",
+    "groupStyle": "ZIPPY_OPEN",
+    "subParams": [
+      {
+        "type": "TEXT",
+        "name": "platform_code",
+        "displayName": "Project code",
+        "simpleValueType": true,
+        "valueValidators": [
+          {
+            "type": "REGEX",
+            "errorMessage": "Enter the project\u0027s code as the platform gives it (na- and 12 letters or digits), typed rather than a variable. Several codes are separated by spaces.",
+            "args": [
+              "^\\s*(na-[a-z0-9]{12}(\\s+na-[a-z0-9]{12})*)?\\s*$"
+            ]
+          }
+        ],
+        "valueHint": "(not set)",
+        "help": "Only for the Nameless Analytics platform: leave it empty if you don\u0027t use it.\n\u003cbr\u003e\u003cbr\u003e\nThe code of the platform project that reads this web container, the value of its Google Cloud label \u003ccode\u003enameless_analytics\u003c/code\u003e. GTM monitoring reads the container only when it holds it. A container several projects share holds each one\u0027s code, separated by spaces.",
+        "alwaysInSummary": true
+      }
+    ]
+  },
+  {
+    "type": "GROUP",
     "name": "credits",
     "displayName": "Info",
     "groupStyle": "ZIPPY_OPEN",
@@ -1582,7 +1505,7 @@ ___TEMPLATE_PARAMETERS___
       {
         "type": "LABEL",
         "name": "info",
-        "displayName": "\u003cb\u003eNameless Analytics Client-side Tracker Configuration Variable | Beta version 1.0\u003c/b\u003e\u003cbr\u003e\nRead more about the \u003ca href\u003d\"https://github.com/nameless-analytics/nameless-analytics\" target\u003d\u0027_blank\u0027 rel\u003d\"noopener\"\u003eNameless Analytics project\u003c/a\u003e or the \u003ca href\u003d\"https://github.com/nameless-analytics/nameless-analytics-client-side-tracker-configuration-variable\" target\u003d\u0027_blank\u0027 rel\u003d\"noopener\"\u003eClient-side Config Variable\u003c/a\u003e.\n\u003cbr\u003e\nOfficial website \u003ca href\u003d\"https://namelessanalytics.com/?utm_source\u003dtagmanager.google.com\u0026utm_medium\u003dreferral\u0026utm_campaign\u003dcs_analytics_config_variable\" target\u003d\u0027_blank\u0027 rel\u003d\"noopener\"\u003eNameless Analytics\u003c/a\u003e\n\u003cbr\u003e\nCreated by \u003ca href\u003d\"https://tommasomoretti.com/?utm_source\u003dtagmanager.google.com\u0026utm_medium\u003dreferral\u0026utm_campaign\u003dcs_analytics_config_variable\" target\u003d\u0027_blank\u0027 rel\u003d\"noopener\"\u003eTommaso Moretti\u003c/a\u003e\n\u003cbr\u003e\u003cbr\u003e"
+        "displayName": "\u003cb\u003eNameless Analytics Client-side Tracker Configuration Variable | Beta version 1.0\u003c/b\u003e\u003cbr\u003e\nRead more about the \u003ca href\u003d\"https://github.com/nameless-analytics/nameless-analytics\" target\u003d\u0027_blank\u0027 rel\u003d\"noopener\"\u003eNameless Analytics project\u003c/a\u003e or the \u003ca href\u003d\"https://github.com/nameless-analytics/client-side-tracker-configuration-variable\" target\u003d\u0027_blank\u0027 rel\u003d\"noopener\"\u003eClient-side Config Variable\u003c/a\u003e.\n\u003cbr\u003e\nOfficial website \u003ca href\u003d\"https://namelessanalytics.com/?utm_source\u003dtagmanager.google.com\u0026utm_medium\u003dreferral\u0026utm_campaign\u003dcs_analytics_config_variable\" target\u003d\u0027_blank\u0027 rel\u003d\"noopener\"\u003eNameless Analytics\u003c/a\u003e\n\u003cbr\u003e\nCreated by \u003ca href\u003d\"https://tommasomoretti.com/?utm_source\u003dtagmanager.google.com\u0026utm_medium\u003dreferral\u0026utm_campaign\u003dcs_analytics_config_variable\" target\u003d\u0027_blank\u0027 rel\u003d\"noopener\"\u003eTommaso Moretti\u003c/a\u003e\n\u003cbr\u003e\u003cbr\u003e"
       }
     ]
   }
@@ -1601,6 +1524,8 @@ const Object = require('Object');
 data.is_na_config_variable = true;
 
 Object.delete(data, 'gtmEventId');
+// The platform's code is for GTM monitoring, which reads it from the container: no event carries it.
+Object.delete(data, 'platform_code');
 return data;
 
 
@@ -1612,3 +1537,5 @@ scenarios: []
 ___NOTES___
 
 Created on 23/12/2025, 18:08:14
+
+

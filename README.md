@@ -277,6 +277,8 @@ Change the URL query parameter names used to populate acquisition fields. The de
 | **Query parameter name for campaign content** | `campaign_content` | `utm_content` |
 | **Query parameter name for medium** | `medium` | `utm_medium` |
 
+Source, campaign name and medium are required once the override is on. Campaign id, term and content are optional: left empty, each reads its default parameter.
+
 The click ID can't be overridden: it comes from the platforms' own parameters, checked in this order: `gclid`, `dclid`, `wbraid`, `gbraid`, `msclkid`, `fbclid`, `ttclid`, `twclid`, `epik`, `li_fat_id`, `scclid`. The parameter that carried it is sent as `campaign_click_id_type`. The channel grouping reads it, and when there is no medium an ad click ID (`gclid`, `msclkid`, `wbraid`, `gbraid`, `dclid`) marks the traffic as paid.
 
 ### Enable cross-domain tracking

@@ -1248,6 +1248,9 @@ ___TEMPLATE_PARAMETERS___
             ],
             "valueValidators": [
               {
+                "type": "NON_EMPTY"
+              },
+              {
                 "type": "REGEX",
                 "args": [
                   "^(?!utm_medium$).*"

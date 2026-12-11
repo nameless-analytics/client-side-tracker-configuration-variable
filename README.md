@@ -2,10 +2,11 @@
 
 The Nameless Analytics Client-side Tracker Configuration Variable provides shared parameters and settings to every [Nameless Analytics Client-side Tracker Tag](https://github.com/nameless-analytics/client-side-tracker-tag/) that uses it.
 
-For an overview of how Nameless Analytics works [start from here](https://github.com/nameless-analytics/nameless-analytics/#overview).
+For an overview of how Nameless Analytics works, see the [main README](https://github.com/nameless-analytics/nameless-analytics/#overview).
 
 
-### 🚧 Nameless Analytics and the documentation are currently in beta and subject to change
+> [!NOTE]
+> Nameless Analytics and its documentation are in beta and may change.
 
 
 ## Table of Contents
@@ -63,7 +64,7 @@ Firestore keeps the latest value for each user, while BigQuery preserves the val
 
 <details><summary>Reserved user parameters</summary>
 
-These user parameters are reserved and can't be modified:
+These user parameters are reserved and cannot be modified:
 - user_date
 - client_id
 - sessions
@@ -75,9 +76,9 @@ These user parameters are reserved and can't be modified:
 - user_campaign_id
 - user_campaign_click_id
 - user_campaign_click_id_type
+- user_campaign_term
 - user_campaign_content
 - user_medium
-- user_campaign_term
 - user_device_type
 - user_country
 - user_city
@@ -103,7 +104,7 @@ Firestore keeps the latest value for the current session, while BigQuery preserv
 
 <details><summary>Reserved session parameters</summary>
 
-These session parameters are reserved and can't be modified:
+These session parameters are reserved and cannot be modified:
 - session_date
 - session_id
 - user_id
@@ -185,7 +186,7 @@ Enable this option when a virtual `page_view` needs values different from the cu
 For history-based SPA navigation, the tracker reads the updated browser values automatically when the `page_view` fires. Use overrides only when those values do not describe the virtual page correctly.
 
 #### Add page level parameters
-Add or override custom fields for the current page. Accepted values are strings, integers, floats, booleans and JSON-compatible values. They remain in the page context and are sent with the current and following events on that page; other tags cannot override them.
+Add or override custom fields for the current page. Accepted values are strings, integers, floats, booleans and JSON-compatible values. They are read when the `page_view` fires and stay fixed for every following event on that page, until the next `page_view`.
 
 `page_category` is an optional custom field used to group pages. The reporting functions expose it as `page_category`, `session_landing_page_category` and `session_exit_page_category`.
 
@@ -200,15 +201,16 @@ Shared event parameters are added to `event_data` by every Client-side Tracker T
 
 The browser builds custom event parameters in this order:
 
-1. parameters copied from the triggering `dataLayer` event;
-2. shared parameters from this Configuration Variable;
-3. parameters added, overridden or removed in the Client-side Tracker Tag.
+1. Parameters copied from the triggering `dataLayer` event.
+2. Shared parameters from this Configuration Variable.
+3. Parameters added or overridden in the Client-side Tracker Tag.
+4. Parameters removed in the Client-side Tracker Tag.
 
 After the request reaches the server, the Server-side Client Tag can add, override or remove custom parameters again. See [Parameter hierarchy](https://github.com/nameless-analytics/nameless-analytics/#parameter-hierarchy).
 
 <details><summary>Reserved event parameters</summary>
 
-These event parameters are reserved and can't be modified:
+These event parameters are reserved and cannot be modified:
 - event_type
 - channel_grouping
 - channel_paid
@@ -231,9 +233,9 @@ These event parameters are reserved and can't be modified:
 - os_version
 - screen_size
 - viewport_size
-- tld_source
-- city
 - country
+- city
+- tld_source
 - cross_domain_id
 
 </details>
@@ -250,7 +252,7 @@ Enter the bare domain of the server-side GTM container running the Nameless Anal
 For cross-domain tracking between unrelated root domains, provide a first-party endpoint for each website, usually through a GTM variable. Sites that share the same root domain can use one endpoint. See [Cross-domain architecture](https://github.com/nameless-analytics/nameless-analytics/#cross-domain-architecture).
 
 ### Endpoint path
-Enter the request path beginning with `/` and without a trailing slash. It must exactly match the [Endpoint path](https://github.com/nameless-analytics/server-side-client-tag/#endpoint-path) in the Server-side Client Tag and remain the same across all tracked domains.
+Enter the request path beginning with `/` and without a trailing slash. It must exactly match the [Endpoint path](https://github.com/nameless-analytics/server-side-client-tag/#endpoint-path) in the Server-side Client Tag and be the same on every site that sends to the same server container.
 
 
 
@@ -258,12 +260,12 @@ Enter the request path beginning with `/` and without a trailing slash. It must 
 ### Respect Google Consent Mode
 **Enabled by default.** The tracker uses the current `analytics_storage` state:
 
-- `granted`: events are sent normally;
-- `denied`: tags remain pending until consent becomes granted, while the initial acquisition context is temporarily preserved;
-- `analytics_storage` missing or unset: the request is aborted and no event is sent;
-- Consent Mode unavailable: events are not sent.
+- `granted`: the event is sent.
+- `denied`: the event is put on hold and sent once consent is granted. The tag reports success to GTM immediately, so tag sequencing is not blocked. Meanwhile acquisition data is kept in the `na_temp` cookie.
+- `analytics_storage` not set: the event is aborted.
+- Consent Mode not found: the event is aborted.
 
-Disable this option only when collection must run independently of Google Consent Mode. Events are then sent regardless of its presence or state. See [Smart Consent Management](https://github.com/nameless-analytics/nameless-analytics/#smart-consent-management).
+Disable this option only when collection must run independently of Google Consent Mode. Events are then sent regardless of its presence or state. See [Smart consent management](https://github.com/nameless-analytics/nameless-analytics/#smart-consent-management).
 
 ### Override default acquisition parameters
 Change the URL query parameter names used to populate acquisition fields. The defaults are:
@@ -279,14 +281,12 @@ Change the URL query parameter names used to populate acquisition fields. The de
 
 Source, campaign name and medium are required once the override is on. Campaign id, term and content are optional: left empty, each reads its default parameter.
 
-The click ID can't be overridden: it comes from the platforms' own parameters, checked in this order: `gclid`, `dclid`, `wbraid`, `gbraid`, `msclkid`, `fbclid`, `ttclid`, `twclid`, `epik`, `li_fat_id`, `scclid`. The parameter that carried it is sent as `campaign_click_id_type`. The channel grouping reads it, and when there is no medium an ad click ID (`gclid`, `msclkid`, `wbraid`, `gbraid`, `dclid`) marks the traffic as paid.
+The click ID cannot be overridden: it comes from the platforms' own parameters, checked in this order: `gclid`, `dclid`, `wbraid`, `gbraid`, `msclkid`, `fbclid`, `ttclid`, `twclid`, `epik`, `li_fat_id`, `scclid`. The parameter that carried it is sent as `campaign_click_id_type`. The channel grouping reads it, and when there is no medium an ad click ID (`gclid`, `msclkid`, `wbraid`, `gbraid`, `dclid`) marks the traffic as paid.
 
 ### Enable cross-domain tracking
 Enable session continuity across the domains listed under **Cross-domain domains**. Enter bare domains without protocol, path or trailing slash.
 
-On a standard left-click to a configured destination, the tracker requests the active identity from the server and decorates the link with `na_id`. The destination accepts a valid value only on the first `page_view` of the page and within five minutes of decoration. Invalid or expired values are ignored.
-
-If a destination is reached without `na_id`, it continues with its local Nameless Analytics cookies when available; otherwise it creates a new user and session. See [Cross-domain architecture](https://github.com/nameless-analytics/nameless-analytics/#cross-domain-architecture) and [Cross-domain troubleshooting](https://github.com/nameless-analytics/nameless-analytics/blob/main/setup-guides/TROUBLESHOOTING-GUIDE.md#cross-domain-decoration).
+On a standard left-click to a configured destination, the tracker decorates the link with `na_id` so the destination continues the same session. See [Cross-domain architecture](https://github.com/nameless-analytics/nameless-analytics/#cross-domain-architecture) and [Cross-domain troubleshooting](https://github.com/nameless-analytics/nameless-analytics/blob/main/setup-guides/TROUBLESHOOTING-GUIDE.md#cross-domain-decoration).
 
 ### Load JavaScript libraries in first-party mode
 Load the tracker libraries from your website or CDN instead of their default location. Host both required files in the configured directory and add the domain and path to the template permission list.
@@ -314,27 +314,25 @@ Restrict logs to GTM Preview so normal visitors do not see them. **Enabled by de
 
 ## Nameless Analytics platform
 ### Project code
-Only for the [Nameless Analytics platform](https://namelessanalytics.com): leave it empty if you don't use it.
+Only for the [Nameless Analytics platform](https://namelessanalytics.com): leave it empty if you do not use it.
 
 Enter the code of the platform project that reads this web container. It is the value of the project's Google Cloud label `nameless_analytics`: `na-` followed by 12 letters or digits. Type the code itself, not a GTM variable. If several projects share the container, enter each code separated by a space.
 
-GTM monitoring reads the container through the platform's service account, which must be added to the container as a user with Read permission. It reads the container only when the code is in it, so only someone who can edit the container can give the platform access.
+GTM monitoring reads the container through the platform's service account, which must be added to the container as a user with Read permission. The platform reads a container only if it contains the project code, so access can only be granted by someone who can edit the container.
 
 The variable leaves the code out of the configuration it returns, so no event carries it.
 
 
 
 ## Verifying the setup
-Select this Configuration Variable in a `page_view` Client-side Tracker Tag, enable logs, open GTM Preview and reload the page. `page_view` must be the first Nameless Analytics event on every physical page load.
+Select this Configuration Variable in a `page_view` Client-side Tracker Tag, enable logs, open GTM Preview and reload the page.
 
 | Check | Expected result |
 |:---|:---|
 | Configuration | The values under `TRACKER TAG CONFIGURATION` match the variable, including endpoint and enabled options. |
 | Parameters | Custom user, session, page and shared event fields appear in the corresponding payload objects. |
-| Consent | When Consent Mode is respected, `analytics_storage` is explicitly granted before the request is sent. A missing value aborts the request. |
-| Request | The Network panel shows a `POST` request to the configured domain and path with HTTP `200`. |
-| Processing | `claim_request`, `firestore` and `bigquery` are `success`; `custom_endpoint` is `success` or `skipped`. |
-| Final status | The console ends with `🟢 Request processed successfully`. |
+
+For the consent, request and processing checks, see [Verifying the setup](https://github.com/nameless-analytics/client-side-tracker-tag/#verifying-the-setup) in the Client-side Tracker Tag.
 
 When an optional feature is enabled, also verify its direct effect: first-party library URLs, `page_status_code`, cross-domain link decoration or the `datalayer` payload field.
 

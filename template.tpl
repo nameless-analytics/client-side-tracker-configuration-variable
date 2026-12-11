@@ -199,6 +199,13 @@ ___TEMPLATE_PARAMETERS___
                       "^(?!sessions$).*"
                     ],
                     "errorMessage": "Can\u0027t add sessions parameter."
+                  },
+                  {
+                    "type": "REGEX",
+                    "args": [
+                      "^(?!user_session_count$).*"
+                    ],
+                    "errorMessage": "Can\u0027t add user_session_count parameter."
                   }
                 ]
               },

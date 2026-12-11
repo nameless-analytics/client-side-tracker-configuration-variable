@@ -59,15 +59,13 @@ Custom user parameters are added to `user_data` by every event that uses this Co
 
 Firestore keeps the latest value for each user, while BigQuery preserves the value attached to each event. The Server-side Client Tag can add or override these parameters. See [Parameter hierarchy](https://github.com/nameless-analytics/nameless-analytics/#parameter-hierarchy).
 
-> [!WARNING]
-> Custom user parameters increase the size of the Firestore user document. See [Firestore 1 MiB document limit](https://github.com/nameless-analytics/nameless-analytics/blob/main/setup-guides/TROUBLESHOOTING-GUIDE.md#firestore-1-mib-document-limit).
-
 <details><summary>Reserved user parameters</summary>
 
 These user parameters are reserved and cannot be modified:
 - user_date
 - client_id
 - sessions
+- user_session_count
 - user_channel_grouping
 - user_channel_paid
 - user_source
@@ -98,9 +96,6 @@ Add custom fields shared by all events, one row per field with **Param name** an
 Custom session parameters are added to `session_data` by every event that uses this Configuration Variable. Accepted values are strings, integers, floats, booleans and JSON-compatible values.
 
 Firestore keeps the latest value for the current session, while BigQuery preserves the value attached to each event. The Server-side Client Tag can add or override these parameters. See [Parameter hierarchy](https://github.com/nameless-analytics/nameless-analytics/#parameter-hierarchy).
-
-> [!WARNING]
-> Custom session parameters increase the size of the Firestore user document. See [Firestore 1 MiB document limit](https://github.com/nameless-analytics/nameless-analytics/blob/main/setup-guides/TROUBLESHOOTING-GUIDE.md#firestore-1-mib-document-limit).
 
 <details><summary>Reserved session parameters</summary>
 

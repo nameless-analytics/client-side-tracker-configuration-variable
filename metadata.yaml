@@ -2,5 +2,5 @@ homepage: 'https://namelessanalytics.com/'
 documentation: 'https://github.com/nameless-analytics/client-side-tracker-configuration-variable/'
 versions:
 # Latest version
-  - sha: '27b72f28b11ea0b30a07605219db8e5aee9f219b'
+  - sha: '27930bed9eb59561ad5e7ebc3cfb43f32cc9fdd1'
     changeNotes: 'Initial release.'
